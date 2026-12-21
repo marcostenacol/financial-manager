@@ -1,6 +1,6 @@
 # financial-manager-api
 
-API REST de gestão financeira pessoal — Node.js/TypeScript + Fastify 5 + Prisma 7 + Redis. Ver `.claude/CLAUDE.md` (raiz do monorepo) para a documentação completa de arquitetura, convenções e débito técnico conhecido.
+API REST de gestão financeira pessoal — Node.js/TypeScript + Fastify 5 + Prisma 7 + Redis.
 
 ## Comandos principais
 
@@ -15,7 +15,7 @@ npm run generate         # prisma generate
 ## Banco de dados e migrations do Prisma
 
 O Postgres usado por este projeto (`central-db`) é um banco **compartilhado**, provisionado fora deste
-repositório pelo `docker-compose.yml`/setup do `infra-core`, mais SQL aplicado manualmente ao longo do tempo
+repositório, mais SQL aplicado manualmente ao longo do tempo
 (schemas/tabelas de outros projetos convivem no mesmo cluster). Ele **não** é um banco dedicado só para esta
 API, criado do zero a partir das migrations do Prisma.
 
@@ -47,7 +47,7 @@ Para confirmar que o histórico de migrations está consistente com o banco, rod
 a porta exposta do `central-db` em `localhost:5432`):
 
 ```bash
-DATABASE_URL="postgresql://postgres:central_password@localhost:5432/financial_db?schema=public" npx prisma migrate status
+DATABASE_URL="postgresql://USUARIO:SENHA@localhost:5432/financial_db?schema=public" npx prisma migrate status
 ```
 
 Saída esperada quando está tudo consistente:
